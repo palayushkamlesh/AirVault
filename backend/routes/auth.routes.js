@@ -8,6 +8,7 @@ import {
 } from "../controllers/auth.controller.js";
 
 import validateRequest from "../middleware/validateRequest.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -51,5 +52,19 @@ router.post(
   validateRequest,
   loginUser
 );
+
+// Get logged-in user profile
+router.get("/me", authMiddleware, (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Authentication verified successfully.",
+    user: {
+      id: req.user._id,
+      name: req.user.name,
+      email: req.user.email,
+      role: req.user.role,
+    },
+  });
+});
 
 export default router;

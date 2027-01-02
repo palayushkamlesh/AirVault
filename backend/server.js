@@ -5,6 +5,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import rateLimiter from "./middleware/rateLimiter.js";
 import authRoutes from "./routes/auth.routes.js";
+import healthRoutes from "./routes/health.routes.js";
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.use(express.json());
 // Rate limiter
 app.use(rateLimiter);
 app.use("/api/auth", authRoutes);
+app.use("/api/health", healthRoutes);
 // MongoDB connection
 connectDB();
 
